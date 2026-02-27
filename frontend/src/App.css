@@ -1,34 +1,115 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Elevate AI Custom Styles */
+
+/* Monaco Editor override */
+.monaco-editor .margin,
+.monaco-editor .monaco-editor-background {
+  background-color: #0A0A0A !important;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Tab active indicator */
+.nav-tab-active {
+  position: relative;
+}
+.nav-tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: #00F0FF;
+  box-shadow: 0 0 8px #00F0FF;
+  border-radius: 999px;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Video embed container */
+.video-embed {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.video-embed iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.App-link {
-    color: #61dafb;
+/* Quiz option styling */
+.quiz-option {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.quiz-option:hover {
+  border-color: rgba(0, 240, 255, 0.5);
+  background: rgba(0, 240, 255, 0.05);
+}
+.quiz-option.selected {
+  border-color: #00F0FF;
+  background: rgba(0, 240, 255, 0.1);
+}
+.quiz-option.correct {
+  border-color: #00FF94;
+  background: rgba(0, 255, 148, 0.1);
+}
+.quiz-option.wrong {
+  border-color: #FF003C;
+  background: rgba(255, 0, 60, 0.1);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Speech waveform */
+@keyframes wave {
+  0%, 100% { height: 8px; }
+  50% { height: 28px; }
+}
+.wave-bar {
+  width: 3px;
+  background: #00F0FF;
+  border-radius: 999px;
+  animation: wave 1s ease-in-out infinite;
+}
+
+/* Score ring */
+.score-ring {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+.score-ring svg {
+  transform: rotate(-90deg);
+}
+
+/* Section card hover */
+.section-card {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.section-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.section-card:hover::before {
+  opacity: 1;
+}
+.section-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Recording indicator */
+@keyframes recording-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+.recording-dot {
+  animation: recording-pulse 1.5s ease-in-out infinite;
 }
